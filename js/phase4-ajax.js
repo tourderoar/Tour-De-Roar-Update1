@@ -279,7 +279,7 @@ function loadFeaturedEvents() {
                     $('#featured-events-container').append(card);
                 });
             } else {
-                $('#featured-events-container').html('<div class="col-span-full text-center py-12"><p class="text-gray-600 text-lg">No upcoming events at this time.</p></div>');
+                $('#featured-events-container').html('<div class="col-span-full text-center py-12"><p class="text-gray-700 text-xl font-semibold mb-2">No rides on the calendar right now.</p><p class="text-gray-600 text-lg mb-6">Our next ride is in planning. Join the waitlist to hear about it first.</p><a href="#waitlist" class="inline-block bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold py-3 px-8 rounded-lg hover:shadow-lg transition-shadow">Join the Waitlist</a></div>');
             }
         },
         error: function() {
