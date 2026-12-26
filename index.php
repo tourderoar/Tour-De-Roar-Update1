@@ -170,7 +170,7 @@ require_once __DIR__ . '/includes/header.php';
 </section>
 
 <!-- Waitlist Section (MailerLite embedded form: TdR Waitlist Signup) -->
-<section class="content-section bg-white">
+<section id="waitlist" class="content-section bg-white">
     <div class="container mx-auto px-6">
         <div class="ml-embedded" data-form="muXryK"></div>
     </div>
