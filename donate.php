@@ -22,6 +22,21 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </section>
 
+<!-- Quick Give (Stripe payment link, no account needed) -->
+<section id="quick-give" class="py-12 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl shadow-lg p-8 text-center text-white" style="background: linear-gradient(135deg, #3b1a6b 0%, #805AD5 100%);">
+            <h2 class="text-3xl font-bold mb-3">Give in under a minute</h2>
+            <p class="text-lg mb-6 opacity-90">No account needed. Every gift helps children who need it most.</p>
+            <a href="https://tourderoar.org/give" target="_blank" rel="noopener" class="inline-block font-bold py-4 px-10 rounded-lg shadow-lg transition-transform hover:scale-105" style="background:#D4A72C; color:#1D1630;">
+                <i class="fas fa-heart mr-2"></i>Give Now
+            </a>
+            <p class="text-sm mt-4 opacity-80">Secure checkout by Stripe &middot; tourderoar.org/give</p>
+        </div>
+        <p class="text-center text-gray-600 mt-4">Have a Tour de Roar account? You can also give below and keep a record of your gifts in your account.</p>
+    </div>
+</section>
+
 <!-- Impact Stats Section -->
 <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -118,6 +133,22 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     </div>
 </section>
+
+
+<!-- Give choice (shown to visitors who aren't logged in) -->
+<div id="give-choice-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.55);" role="dialog" aria-modal="true" aria-labelledby="give-choice-title">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 text-center relative">
+        <button type="button" onclick="closeGiveChoice()" class="absolute top-3 right-4 text-gray-400 hover:text-gray-700 text-2xl" aria-label="Close">&times;</button>
+        <h3 id="give-choice-title" class="text-2xl font-bold text-gray-900 mb-2">How would you like to give?</h3>
+        <p class="text-gray-600 mb-6">Both are secure. Logging in keeps a record of your gifts in your account.</p>
+        <a href="https://tourderoar.org/give" target="_blank" rel="noopener" onclick="closeGiveChoice()" class="block w-full font-bold py-3 px-6 rounded-lg mb-3" style="background:#D4A72C; color:#1D1630;">
+            <i class="fas fa-heart mr-2"></i>Give without an account
+        </a>
+        <a href="<?= APP_URL ?>/account/login?redirect=donate" class="block w-full font-bold py-3 px-6 rounded-lg border-2" style="border-color:#3b1a6b; color:#3b1a6b;">
+            Log in to give from my account
+        </a>
+    </div>
+</div>
 
 <!-- Choose Your Donation Amount (Interactive Buttons) -->
 <section id="donation-options" class="py-16 bg-gray-100">
@@ -548,6 +579,18 @@ $(document).on('click', '#share-now-link', function(e) {
     // Otherwise let the link open the Facebook share page in a new tab
 });
 
+// Visitors who aren't logged in choose: quick give (no account) or log in
+function openGiveChoice() {
+    const m = document.getElementById('give-choice-modal');
+    m.classList.remove('hidden'); m.classList.add('flex');
+}
+function closeGiveChoice() {
+    const m = document.getElementById('give-choice-modal');
+    m.classList.add('hidden'); m.classList.remove('flex');
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeGiveChoice(); });
+document.getElementById('give-choice-modal').addEventListener('click', function(e) { if (e.target === this) closeGiveChoice(); });
+
 // Initialize Stripe for donations
 const donationStripe = Stripe(STRIPE_PK);
 const donationElements = donationStripe.elements();
@@ -556,7 +599,7 @@ let donationCardElement = null;
 function processDonationPayment(donationTypeId, amount, label, isRecurring) {
     // Check if user is logged in
     if (!IS_LOGGED_IN) {
-        window.location.href = APP_URL + '/account/login?redirect=donate';
+        openGiveChoice();
         return;
     }
     
@@ -605,7 +648,7 @@ function processDonationPayment(donationTypeId, amount, label, isRecurring) {
 function processCustomDonation(isRecurring) {
     // Check if user is logged in
     if (!IS_LOGGED_IN) {
-        window.location.href = APP_URL + '/account/login?redirect=donate';
+        openGiveChoice();
         return;
     }
     

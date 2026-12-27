@@ -164,6 +164,10 @@ require_once __DIR__ . '/includes/header.php';
         <a href="<?= APP_URL ?>/contact" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 px-8 rounded-lg transition-colors inline-block">
             Start Your Partnership Today
         </a>
+        <p class="text-lg mt-8 opacity-90">
+            Not a business? You can still help today.
+            <a href="https://tourderoar.org/give" target="_blank" rel="noopener" class="font-bold underline text-yellow-300 hover:text-yellow-200">Give as an individual at tourderoar.org/give</a>
+        </p>
     </div>
 </section>
 

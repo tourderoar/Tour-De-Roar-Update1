@@ -85,6 +85,36 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </section>
 
+<!-- Give strip (added Dec 2026) -->
+<section class="py-10 bg-white">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <div class="rounded-2xl p-6 md:flex md:items-center md:justify-between text-left" style="background:#f5f0ff; border:2px solid #805AD5;">
+            <div class="mb-4 md:mb-0 md:mr-6">
+                <h3 class="text-2xl font-bold" style="color:#3b1a6b;">Want to give today?</h3>
+                <p class="text-gray-700">No account or message needed. Give securely in under a minute.</p>
+            </div>
+            <a href="https://tourderoar.org/give" target="_blank" rel="noopener" class="inline-block font-bold py-3 px-8 rounded-lg shadow whitespace-nowrap" style="background:#D4A72C; color:#1D1630;">
+                <i class="fas fa-heart mr-2"></i>Give Now
+            </a>
+        </div>
+    </div>
+</section>
+<script>
+// When someone picks "Donation Questions", show a quick link to give right away
+document.addEventListener('DOMContentLoaded', function () {
+    var sel = document.getElementById('subject');
+    if (!sel) return;
+    var hint = document.createElement('p');
+    hint.className = 'hidden mt-2 text-sm';
+    hint.style.color = '#3b1a6b';
+    hint.innerHTML = 'Just want to give? <a href="https://tourderoar.org/give" target="_blank" rel="noopener" class="font-bold underline">Give now at tourderoar.org/give</a>';
+    sel.parentNode.appendChild(hint);
+    sel.addEventListener('change', function () {
+        hint.classList.toggle('hidden', sel.value !== 'donation');
+    });
+});
+</script>
+
 <!-- Contact Form (Phase 3: will submit via API) -->
 <section id="contact-form" class="py-16 bg-gray-100">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
