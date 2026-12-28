@@ -161,7 +161,7 @@ require_once __DIR__ . '/includes/header.php';
         <!-- Featured Events Container (populated by AJAX) -->
         <div id="featured-events-container" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         
-        <div class="text-center mt-12">
+        <div id="view-all-events-wrap" class="text-center mt-12">
             <a href="<?= APP_URL ?>/events" class="inline-block bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold py-3 px-8 rounded-lg hover:shadow-lg transition-shadow">
                 View All Events <i class="fas fa-arrow-right ml-2"></i>
             </a>
@@ -170,11 +170,27 @@ require_once __DIR__ . '/includes/header.php';
 </section>
 
 <!-- Waitlist Section (MailerLite embedded form: TdR Waitlist Signup) -->
+<style>#waitlist { scroll-margin-top: 110px; }</style>
 <section id="waitlist" class="content-section bg-white">
     <div class="container mx-auto px-6">
         <div class="ml-embedded" data-form="muXryK"></div>
     </div>
 </section>
+
+<script>
+// Arriving at /#waitlist: the events list and the MailerLite form load after the
+// first jump and push the form down, so scroll to it again once they're in
+// (unless the visitor has already started scrolling themselves).
+(function () {
+    if (location.hash !== '#waitlist') return;
+    var moved = false;
+    ['wheel', 'touchmove', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true });
+    });
+    function go() { if (!moved) { var el = document.getElementById('waitlist'); if (el) el.scrollIntoView(); } }
+    window.addEventListener('load', function () { setTimeout(go, 300); setTimeout(go, 1200); setTimeout(go, 2500); });
+})();
+</script>
 
 <!-- Registration Modal (placeholder — will be replaced with real payment flow in Phase 6) -->
 <div id="registrationModal" class="modal">
