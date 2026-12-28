@@ -66,7 +66,7 @@ require_once __DIR__ . '/includes/header.php';
                 <p class="text-gray-600">
                     General: <a href="mailto:info@tourderoar.org" class="text-blue-600 hover:underline">info@tourderoar.org</a><br>
                     Events: <a href="mailto:events@tourderoar.org" class="text-blue-600 hover:underline">events@tourderoar.org</a><br>
-                    Partnerships: <a href="mailto:partnerships@tourderoar.org" class="text-blue-600 hover:underline">partnerships@tourderoar.org</a>
+                    Partnerships: <a href="mailto:partners@tourderoar.org" class="text-blue-600 hover:underline">partners@tourderoar.org</a>
                 </p>
             </div>
 
