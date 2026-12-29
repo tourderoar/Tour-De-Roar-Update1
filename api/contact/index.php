@@ -1,4 +1,7 @@
 <?php
+// Submission time in Central time for notification emails (server clock is UTC)
+$submitted_ct = (new DateTime('now', new DateTimeZone('America/Chicago')))->format('F j, Y g:i A T');
+
 /**
  * File: api/contact/index.php
  * Location: /tour_update/api/contact/index.php
@@ -144,7 +147,7 @@ try {
             <p><strong>From:</strong> {$safe_name}</p>
             <p><strong>Email:</strong> <a href='mailto:{$safe_email}'>{$safe_email}</a></p>
             <p><strong>Subject:</strong> {$subject_label}</p>
-            <p><strong>Submitted:</strong> " . date('F j, Y g:i A') . "</p>
+            <p><strong>Submitted:</strong> " . $submitted_ct . "</p>
         </div>
 
         <div style='background: #ffffff; padding: 20px; border-left: 4px solid #FF6B1A; margin: 20px 0;'>
@@ -177,7 +180,7 @@ try {
                     <p><strong>From:</strong> {$name}</p>
                     <p><strong>Email:</strong> <a href='mailto:{$email}'>{$email}</a></p>
                     <p><strong>Subject:</strong> {$subject}</p>
-                    <p><strong>Submitted:</strong> " . date('F j, Y g:i A') . "</p>
+                    <p><strong>Submitted:</strong> " . $submitted_ct . "</p>
                 </div>
                 
                 <div style='background: #ffffff; padding: 20px; border-left: 4px solid #FF6B1A; margin: 20px 0;'>
