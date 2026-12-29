@@ -170,33 +170,32 @@ try {
     $admins = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     foreach ($admins as $admin) {
-        if (!empty($admin['email'])) {
-            $admin_subject = "New Contact Form Submission: {$subject}";
-            $admin_body = "
-                <h2 style='color: #805AD5;'>New Contact Form Submission</h2>
-                <p>A new message has been received through the contact form.</p>
-                
-                <div style='background: #f7fafc; padding: 20px; border-radius: 8px; margin: 20px 0;'>
-                    <p><strong>From:</strong> {$name}</p>
-                    <p><strong>Email:</strong> <a href='mailto:{$email}'>{$email}</a></p>
-                    <p><strong>Subject:</strong> {$subject}</p>
-                    <p><strong>Submitted:</strong> " . $submitted_ct . "</p>
-                </div>
-                
-                <div style='background: #ffffff; padding: 20px; border-left: 4px solid #FF6B1A; margin: 20px 0;'>
-                    <p><strong>Message:</strong></p>
-                    <p>" . nl2br(htmlspecialchars($message)) . "</p>
-                </div>
-                
-                <p style='color: #718096; font-size: 14px; margin-top: 30px;'>
-                    <strong>Action Required:</strong> Please respond to this inquiry within 24 hours.
-                </p>
-            ";
-            
-            send_mail($admin['email'], $admin['name'], $admin_subject, $admin_body);
+        // Skip the copy when this admin address is the inbox that already got the message
+        if (empty($admin['email']) || strcasecmp(trim($admin['email']), $team_inbox) === 0) {
+            continue;
         }
+        $safe_inbox = htmlspecialchars($team_inbox);
+        $admin_subject = "Copy: New Contact Form Submission: " . ($route['label'] ?? $subject) . " — {$name} (sent to {$team_inbox})";
+        $admin_body = "
+            <h2 style='color: #805AD5;'>New Contact Form Submission (copy)</h2>
+            <p>A new message has been received through the tourderoar.org contact form. It was sent to <strong>{$safe_inbox}</strong>; this is your admin copy.</p>
+
+            <div style='background: #f7fafc; padding: 20px; border-radius: 8px; margin: 20px 0;'>
+                <p><strong>From:</strong> {$safe_name}</p>
+                <p><strong>Email:</strong> <a href='mailto:{$safe_email}'>{$safe_email}</a></p>
+                <p><strong>Subject:</strong> {$subject_label}</p>
+                <p><strong>Submitted:</strong> " . $submitted_ct . "</p>
+            </div>
+
+            <div style='background: #ffffff; padding: 20px; border-left: 4px solid #FF6B1A; margin: 20px 0;'>
+                <p><strong>Message:</strong></p>
+                <p>" . nl2br(htmlspecialchars($message)) . "</p>
+            </div>
+        ";
+
+        send_mail($admin['email'], $admin['name'], $admin_subject, $admin_body);
     }
-    
+
     json_success([
         'message' => 'Your message has been sent successfully. We\'ll get back to you soon!',
         'id' => $db->lastInsertId()
