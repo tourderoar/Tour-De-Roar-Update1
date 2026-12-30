@@ -39,6 +39,11 @@ if (!defined('APP_URL')) {
                     Every child is our child. Every pedal stroke helps fund education, healthcare, nutrition, and
                     hope for vulnerable children in communities around the world.
                 </p>
+                <a href="https://tourderoar.org/give" target="_blank" rel="noopener"
+                   class="inline-block font-bold text-sm py-2 px-5 rounded-lg mb-5"
+                   style="background:#D4A72C; color:#1D1630;">
+                    <i class="fas fa-heart mr-2"></i>Give at tourderoar.org/give
+                </a>
                 <!-- Social links -->
                 <div class="flex items-center space-x-4">
                     <a href="https://www.facebook.com/tourderoar" target="_blank" rel="noopener noreferrer"
