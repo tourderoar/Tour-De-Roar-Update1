@@ -69,7 +69,11 @@ if (strlen($message) > 5000) {
 $db = get_db();
 
 // Rate limiting: Check if this IP has submitted in the last 5 minutes
-$ip_address = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+// Behind Cloudflare, REMOTE_ADDR is Cloudflare's edge; use the visitor's address it passes along
+$ip_address = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+if (!filter_var($ip_address, FILTER_VALIDATE_IP)) {
+    $ip_address = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+}
 $stmt = $db->prepare("
     SELECT COUNT(*) as submission_count 
     FROM contact_submissions 
